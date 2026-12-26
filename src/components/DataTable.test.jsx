@@ -9,3 +9,10 @@ it('renders an accessible table that scrolls inside its own container', () => {
   expect(screen.getByRole('rowheader', { name: 'DENY' })).toBeInTheDocument()
   expect(screen.getByRole('cell', { name: '3' })).toBeInTheDocument()
 })
+
+it('forces a minimum width only when there are more than two columns', () => {
+  const { rerender } = render(<DataTable caption="T" columns={['A', 'B']} rows={[['1', '2']]} />)
+  expect(screen.getByRole('table')).not.toHaveClass('min-w-[36rem]')
+  rerender(<DataTable caption="T" columns={['A', 'B', 'C']} rows={[['1', '2', '3']]} />)
+  expect(screen.getByRole('table')).toHaveClass('min-w-[36rem]')
+})
