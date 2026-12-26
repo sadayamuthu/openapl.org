@@ -28,13 +28,14 @@ const COMMANDS = [
   { name: 'validate', desc: 'Checks every policy file in a directory against the schema and loads them as one policy set.', code: 'openapl validate spec/examples' },
   {
     name: 'decide',
-    desc: <>Decides one request in dev mode, where you give the chain as a list, human first. Add <Code>--json</Code> for the full decision record, or <Code>--log decisions.jsonl</Code> to append it to a decision log.</>,
+    desc: <>Decides one request in dev mode, where you give the chain as a list, human first. <Code>--log</Code> appends the decision to a log, which <Code>evidence</Code> reads below. Add <Code>--json</Code> for the full decision record.</>,
     code: `openapl decide spec/examples \\
   --chain user:alice@acme.com,support-agent,refund-agent \\
   --origin-claims '{"groups": ["support-staff"]}' \\
   --action payments.refund --resource order/123 \\
   --attr order_id=123 --attr amount=150 --attr account_status=open \\
-  --purpose customer-refund --task-id t1 --now 1000`,
+  --purpose customer-refund --task-id t1 --now 1000 \\
+  --log decisions.jsonl`,
   },
   { name: 'explain', desc: 'Lists what a principal could cause if it were hijacked. It may over-report reach but never under-reports it.', code: 'openapl explain spec/examples support-agent' },
   { name: 'evidence', desc: 'Exports a time window of the decision log as an OSCAL assessment-results document. It holds observations only: no findings and no compliance determination.', code: 'openapl evidence decisions.jsonl --since 0 --until 2000 -o evidence.json' },

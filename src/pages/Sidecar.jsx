@@ -21,7 +21,7 @@ const CONFIG = [
   ['OPENAPL_BINDINGS', 'unset: default bindings', 'YAML file that maps tool calls to actions and resources'],
   ['OPENAPL_DECISION_LOG', 'unset: no log', 'Path of the JSON Lines decision log'],
   ['OPENAPL_PDP_TOKEN', 'required unless dev mode', 'AuthZEN bearer token'],
-  ['OPENAPL_DEV_MODE', '0', '1 enables dev mode'],
+  ['OPENAPL_DEV_MODE', '0', '1 enables dev mode: callers can state their own chain, and AuthZEN needs no token. Local development only.'],
   ['OPENAPL_BIND_HOST', '0.0.0.0', 'Address for both listeners'],
   ['OPENAPL_AUTHZEN_PORT', '8081', 'AuthZEN port'],
   ['OPENAPL_EXTAUTHZ_PORT', '9000', 'ext_authz port'],

@@ -29,3 +29,10 @@ it.each([
 ])('links %s', (name, href) => {
   expect(screen.getByRole('link', { name })).toHaveAttribute('href', href)
 })
+
+it('warns that dev mode is unsafe outside local development', () => {
+  const row = screen.getByRole('rowheader', { name: 'OPENAPL_DEV_MODE' }).closest('tr')
+  expect(row).toHaveTextContent(/callers can state their own chain/)
+  expect(row).toHaveTextContent(/AuthZEN needs no token/)
+  expect(row).toHaveTextContent(/Local development only/)
+})

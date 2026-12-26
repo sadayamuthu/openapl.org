@@ -22,3 +22,11 @@ it('lists the exit codes of decide', () => {
   const rows = within(screen.getByRole('table', { name: /Exit codes/ })).getAllByRole('row').slice(1)
   expect(rows.map((r) => [...r.children].map((c) => c.textContent))).toEqual([['ALLOW', '0'], ['DENY', '3'], ['REQUIRE_APPROVAL', '4']])
 })
+
+it('writes the decision log in decide that evidence then reads', () => {
+  const blocks = [...document.querySelectorAll('pre')].map((p) => p.textContent)
+  const decide = blocks.findIndex((t) => t.includes('openapl decide'))
+  const evidence = blocks.findIndex((t) => t.includes('openapl evidence decisions.jsonl'))
+  expect(blocks[decide]).toContain('--log decisions.jsonl')
+  expect(evidence).toBeGreaterThan(decide)
+})
