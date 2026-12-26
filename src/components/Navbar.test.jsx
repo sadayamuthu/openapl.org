@@ -11,9 +11,9 @@ function renderWithRouter() {
 }
 
 describe('Navbar', () => {
-  it('renders the OpenGPL logo linking home', () => {
+  it('renders the OpenAPL logo linking home', () => {
     renderWithRouter()
-    expect(screen.getByRole('link', { name: 'OpenGPL home' })).toHaveAttribute('href', '#/')
+    expect(screen.getByRole('link', { name: 'OpenAPL home' })).toHaveAttribute('href', '#/')
   })
 
   it('links back to the OpenAstra family site', () => {
@@ -53,6 +53,6 @@ describe('Navbar', () => {
 
   it('renders GitHub external link', () => {
     renderWithRouter()
-    expect(screen.getByRole('link', { name: /github/i })).toHaveAttribute('href', 'https://github.com/sadayamuthu/opengpl')
+    expect(screen.getByRole('link', { name: /github/i })).toHaveAttribute('href', 'https://github.com/sadayamuthu/openapl')
   })
 })

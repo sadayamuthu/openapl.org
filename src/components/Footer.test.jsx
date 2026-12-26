@@ -12,20 +12,16 @@ describe('Footer', () => {
     expect(screen.getByText(/OpenAstra/i)).toBeInTheDocument()
   })
 
-  it('names its OpenAstra category, VI. Governance & Compliance', () => {
+  it('states both licences and no family category', () => {
     const { container } = renderWithRouter(<Footer />)
-    expect(container.textContent).toMatch(/VI\. Governance & Compliance/)
-    expect(container.textContent).not.toMatch(/Security Controls/)
-  })
-
-  it('renders CC BY 4.0 license notice', () => {
-    renderWithRouter(<Footer />)
-    expect(screen.getByText(/CC BY 4\.0/i)).toBeInTheDocument()
+    expect(container.textContent).toMatch(/Code Apache-2\.0/)
+    expect(container.textContent).toMatch(/Spec text CC BY 4\.0/)
+    expect(container.textContent).not.toMatch(/Governance & Compliance/)
   })
 
   it('renders GitHub link', () => {
     renderWithRouter(<Footer />)
-    expect(screen.getByRole('link', { name: /github/i })).toHaveAttribute('href', 'https://github.com/sadayamuthu/opengpl')
+    expect(screen.getByRole('link', { name: /github/i })).toHaveAttribute('href', 'https://github.com/sadayamuthu/openapl')
   })
 
   it('renders openastra.org link', () => {

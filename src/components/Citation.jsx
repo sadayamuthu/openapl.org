@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { AUTHOR, CITE, bibtex, citationText, doiUrl, versionLabel, zenodoUrl } from '../data/cite'
+import { AUTHOR, CITE, bibtex, citationText, versionLabel } from '../data/cite'
 
 async function copy(text) {
   try {
@@ -59,18 +59,17 @@ function Fallback({ label, text }) {
   )
 }
 
-export default function Citation({ compact = false }) {
+export default function Citation() {
   const [fallback, setFallback] = useState(null)
   const [announcement, setAnnouncement] = useState('')
-  const url = doiUrl()
   return (
     <div className="flex flex-col gap-2">
       <p className="font-serif text-[15px] leading-snug">
-        {AUTHOR} ({CITE.year}). <i>{CITE.title}</i> ({versionLabel()}) [Software]. Zenodo.
+        {AUTHOR} ({CITE.year}). <i>{CITE.title}</i> ({versionLabel()}) [Software].
       </p>
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <a href={url} target="_blank" rel="noreferrer" className="font-mono text-xs text-acc underline underline-offset-2 break-all hover:text-ink">
-          {url}
+        <a href={CITE.url} target="_blank" rel="noreferrer" className="font-mono text-xs text-acc underline underline-offset-2 break-all hover:text-ink">
+          {CITE.url}
         </a>
         <div className="flex flex-wrap gap-2">
           <CopyButton
@@ -89,11 +88,6 @@ export default function Citation({ compact = false }) {
           >
             BibTeX
           </CopyButton>
-          {!compact && (
-            <a href={zenodoUrl()} target="_blank" rel="noreferrer" className="px-3 py-1 rounded-sm border border-ink/30 text-xs hover:border-ink transition-colors">
-              Zenodo ↗
-            </a>
-          )}
         </div>
       </div>
       {fallback && <Fallback label={fallback.label} text={fallback.text} />}

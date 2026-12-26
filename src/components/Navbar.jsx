@@ -15,8 +15,8 @@ export default function Navbar() {
     <header className="bg-paper/95 backdrop-blur sticky top-0 z-50">
       <nav className="max-w-page mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-b-2 border-ink">
         <div className="flex flex-wrap items-baseline gap-x-3">
-          <Link to="/" aria-label="OpenGPL home" className="font-serif text-xl tracking-tight">
-            Open<span className="text-acc">GPL</span>
+          <Link to="/" aria-label="OpenAPL home" className="font-serif text-xl tracking-tight">
+            Open<span className="text-acc">APL</span>
           </Link>
           <a href="https://openastra.org" target="_blank" rel="noopener noreferrer" className="text-xs text-ink-muted hover:text-ink">
             An OpenAstra framework ↗
@@ -27,7 +27,7 @@ export default function Navbar() {
             <NavLink key={l.to} to={l.to} className={linkClass}>{l.label}</NavLink>
           ))}
           <Link to={{ pathname: '/', hash: '#cite' }} className="text-sm text-ink-muted hover:text-ink">Cite</Link>
-          <a href="https://github.com/sadayamuthu/opengpl" target="_blank" rel="noopener noreferrer" className="text-sm text-ink-muted hover:text-ink">
+          <a href="https://github.com/sadayamuthu/openapl" target="_blank" rel="noopener noreferrer" className="text-sm text-ink-muted hover:text-ink">
             GitHub ↗
           </a>
         </div>

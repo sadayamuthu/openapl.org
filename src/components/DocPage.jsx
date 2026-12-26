@@ -5,7 +5,7 @@ export function DocPage({ eyebrow, title, children, lede }) {
   return (
     <article className="max-w-page mx-auto px-4 sm:px-6 py-10">
       <nav aria-label="Breadcrumb" className="text-sm text-ink-muted">
-        <Link to="/" className="hover:text-ink">OpenGPL</Link>
+        <Link to="/" className="hover:text-ink">OpenAPL</Link>
         <span aria-hidden="true"> / </span>
         <span className="text-ink">{eyebrow}</span>
       </nav>
